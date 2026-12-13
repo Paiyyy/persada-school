@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persada School</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      color: #1d2939;
+    }
+    .container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px #00000012;
+    }
+    .logo {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      color: #173b70;
+    }
+    .subtitle {
+      text-align: center;
+      color: #667085;
+      margin: 10px 0 28px;
+    }
+    label { display: block; margin: 16px 0 7px; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #173b70;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    #message {
+      margin-top: 15px;
+      color: #b42318;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="login">
+      <div class="logo">PERSADA SCHOOL</div>
+      <p class="subtitle">School Management System</p>
+
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Masukkan email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Masukkan password" required>
+
+        <button type="submit">Login</button>
+        <div id="message"></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
