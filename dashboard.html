@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persada School Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f4f9;
+      color: #1d2939;
+    }
+    header {
+      background: #173b70;
+      color: white;
+      padding: 22px;
+    }
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .welcome, .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 15px #00000008;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .card h3 { color: #173b70; }
+    button {
+      padding: 12px 20px;
+      background: #b42318;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Persada School</h2>
+    <p>School Management System</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2 id="welcome">Memuat dashboard...</h2>
+      <p id="role"></p>
+      <button id="logoutButton">Logout</button>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Data Siswa</h3>
+        <p>Pengelolaan data siswa.</p>
+      </div>
+      <div class="card">
+        <h3>Data Guru</h3>
+        <p>Pengelolaan data guru.</p>
+      </div>
+      <div class="card">
+        <h3>Kelas</h3>
+        <p>Pengelolaan kelas SD dan SMP.</p>
+      </div>
+      <div class="card">
+        <h3>Absensi</h3>
+        <p>Pengelolaan kehadiran.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const client = window.supabase.createClient(
+      "https://jusolineotuairofnbpz.supabase.co",
+      "sb_publishable_zO5XWe_irW24d77Gsc8sSQ_skXPVfOZ"
+    );
+
+    async function loadDashboard() {
+      const { data: authData, error: authError } =
+        await client.auth.getUser();
+
+      if (authError || !authData.user) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      const { data: profile, error } = await client
+        .from("profiles")
+        .select("full_name, role, is_active")
+        .eq("id", authData.user.id)
+        .single();
+
+      if (error || !profile || !profile.is_active) {
+        await client.auth.signOut();
+        window.location.href = "index.html";
+        return;
+      }
+
+      document.getElementById("welcome").textContent =
+        "Selamat datang, " + (profile.full_name || "Pengguna");
+
+      document.getElementById("role").textContent =
+        "Role: " + profile.role;
+    }
+
+    document.getElementById("logoutButton")
+      .addEventListener("click", async () => {
+        await client.auth.signOut();
+        window.location.href = "index.html";
+      });
+
+    loadDashboard();
+  </script>
+</body>
+</html>
+
